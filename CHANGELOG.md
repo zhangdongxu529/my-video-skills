@@ -2,6 +2,21 @@
 
 All notable updates to the `video-production` Hotel Video Skill are documented in this file.
 
+## [1.2.0] - 2026-12-24
+
+### Added
+- **Silky Animated Cross-Orientation Multi-Panel Collages**:
+  - Supports **3 portrait clips arranged horizontally side-by-side** (or 2-panel diptych) inside a `16:9` landscape canvas, and **3 landscape clips stacked vertically** (or 2-panel cinema filmstrip) inside a `9:16` portrait canvas.
+  - Adds high-craft motion choreography: staggered ease-out slide/fade entrances (`0.14s-0.24s` stagger, zero bounce), gentle continuous Ken Burns slow drift (`1.00x -> 1.04x`), cohesive color matching across paired panels, and decoupled `1px` hairline divider / gallery border overlays on independent transparent alpha Track V3.
+  - Keeps every panel clip non-destructively editable on stacked ChatCut tracks (`V1a/V1b/V1c`) with uniform scaling (`scaleX == scaleY`).
+
+## [1.1.0] - 2026-12-24
+
+### Added
+- **Zero Aspect-Ratio Stretching Law**: Strictly bans stretching landscape (16:9) into portrait (9:16) or vice versa (`scaleX != scaleY` / forced `ffmpeg` target WxH scaling).
+- **True Rotated Orientation Detection**: Inspects smartphone `rotation` side_data alongside `width`/`height`/`SAR`/`DAR` via `ffprobe` to accurately classify portrait vs. landscape clips.
+- **Native-Aspect Non-Destructive Processing + Uniform ChatCut Scaling**: `ffmpeg` exports preserve exact original display aspect ratio with square pixels (`setsar=1`); cross-orientation clips use uniform scaling (`scaleX == scaleY`).
+
 ## [1.0.0] - 2026-12-24
 
 ### Added

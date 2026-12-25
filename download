@@ -1,0 +1,36 @@
+# OS & Editor Junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+~$*
+.vscode/
+.idea/
+
+# Dependencies & Caches
+node_modules/
+__pycache__/
+*.pyc
+.cache/
+
+# NEVER commit hotel project folders, raw media, or single-hotel memory
+01_script/
+02_voiceover/
+03_footage/
+04_audio_bgm/
+05_work/
+_inspect/
+.agents/rules/video-revision-memory.md
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.mp3
+*.wav
+*.m4a
+*.aac
+*.cube
+*.zip
+*.rar
+*.7z
