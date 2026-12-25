@@ -1,4 +1,4 @@
-# Hotel Video Style Playbook (Video, Motion, Ending & Music Reference)
+# Hotel Video Style Playbook (Video, Motion, Cross-Orientation Collage, Ending & Music Reference)
 
 All creative styles (Video Style, Motion Style, Unique Ending Motion `HF-END`, and Music Style) MUST be asked directly to the user in Phase 3 (`/grill-me`) for EVERY video. NEVER force a single style across all videos.
 
@@ -12,7 +12,7 @@ ALWAYS ask the user which motion style they want for THIS video (offer 3-4 optio
 1. **100% Verbatim Character Lock**: Zero typos, zero missing glyphs, zero paraphrasing of `01_script/`.
 2. **Strict Standalone Transparent Alpha Track (动效绝对分离，严禁合成进底片)**:
    - NEVER embed V1 video footage (`<video>` / clip frames) inside a HyperFrames overlay export, and NEVER composite/burn motion graphics onto V1 clips via `ffmpeg overlay`!
-   - Every overlay that sits above footage MUST be authored on a `background: transparent` canvas and rendered as a **standalone alpha-channel asset** (ProRes 4444 `.mov` with `yuva444p10le`, or ChatCut-verified alpha format) placed strictly on **Track V3** in ChatCut Desktop.
+   - Every overlay that sits above footage (including animated multi-panel hairline dividers, gallery borders, and labels) MUST be authored on a `background: transparent` canvas matching the exact project aspect ratio (`1080x1920` for 9:16 or `1920x1080` for 16:9) and rendered as a **standalone alpha-channel asset** (ProRes 4444 `.mov` with `yuva444p10le`, or ChatCut-verified alpha format) placed strictly on **Track V3** in ChatCut Desktop.
    - If you need to check legibility against footage before export, composite a temporary screenshot ONLY inside `05_work/_inspect/` - NEVER export a flattened footage+motion file as the timeline asset. Replacing or trimming ANY V1 clip in ChatCut MUST leave all V3 motion graphics 100% untouched.
 
 ### Option A: Ultra-Luxury Editorial (顶奢宣传片极简高级风)
@@ -72,6 +72,37 @@ ALWAYS ask the user which Video Style they want for THIS video (offer 3-4 option
    - Poetic slow-motion long takes (`5s-12s+`) with deliberate breathing pauses without voiceover, atmospheric lighting & tactile close-ups, gentle fades and soft filmic dissolves, strong music-led emotional arc.
 5. **Custom (自定义视频风格)**
    - User defines target pacing, shot rhythm, long-take preference, camera movement exceptions, and transition style.
+
+---
+
+## 2B. Silky Animated Cross-Orientation Multi-Panel Layouts (跨方向高级分屏拼贴动效设计规范)
+
+Whenever a **Landscape (`16:9`)** video needs **Portrait (`9:16`)** footage, OR a **Portrait (`9:16`)** video needs **Landscape (`16:9`)** footage, NEVER stretch any clip! Instead, turn cross-orientation moments into intentional, high-craft visual highlights:
+
+### Layout Archetypes (Strictly Uniform Scaling `scaleX == scaleY` Inside Every Slot)
+1. **Horizontal Triptych for 16:9 Canvas (横屏三竖格画廊拼贴 - 3 Portrait Clips Side-by-Side)**:
+   - Divide `1920x1080` into 3 balanced vertical gallery panels (`~628px` wide each with refined `12px-18px` warm ivory/matte obsidian gutters, OR full-bleed `640px` panels separated by razor-thin `1px` champagne/ivory hairlines).
+   - Ideal for grouping 3 cohesive vertical hotel moments in one beat (e.g., Dining / Tea / Bath details, or 3 room angles, or Exterior / Lobby / Suite progression).
+   - Also supports **2-Panel Diptych** (`2` portrait clips side-by-side framed over a subtle clean gallery mat or soft ambient blur) when only 2 portrait clips exist.
+2. **Vertical Filmstrip Triptych for 9:16 Canvas (竖屏三横格电影感拼贴 - 3 Landscape Clips Stacked Vertically)**:
+   - Divide `1080x1920` into 3 cinematic horizontal letterbox bands stacked top-to-bottom (`~628px` tall each with `12px-18px` gutters, OR full-bleed `640px` bands separated by `1px` hairlines), keeping safe clearance for top/bottom platform UI and subtitles.
+   - Ideal for turning 3 scenic wide landscape clips (e.g., Drone panorama + Pool horizon + Sunset terrace) into a magazine-grade vertical triptych!
+   - Also supports **2-Panel Split** (top/bottom dual 16:9 filmstrips with generous editorial negative space or subtle micro-typography between bands) when only 2 landscape clips exist.
+
+### Silky High-End Motion Choreography (让分屏丝滑、高级、不生硬)
+NEVER drop 3 static clips abruptly onto screen at once! Choreograph every multi-panel beat with smooth, restrained motion harmonized to the user's chosen Video & Motion Style:
+1. **Staggered Silk Entrance (`0.14s-0.24s` Stagger, `0.75s-1.15s` Ease-Out)**:
+   - Panels glide in sequentially (Left -> Center -> Right for horizontal triptych; Top -> Middle -> Bottom or alternating gentle left/right glide for vertical triptych) using silky deceleration (`cubic-bezier(0.22, 1, 0.36, 1)` / smooth ease-out) paired with soft `0 -> 100%` opacity fade or clean mask reveal.
+   - **Zero bounce, zero elastic overshoot, zero harsh strobe cuts.**
+2. **Living Slow Drift During Hold**:
+   - Each panel runs smooth slow-motion footage AND adds a whisper-subtle continuous Ken Burns drift (`1.00x -> 1.04x` slow push or slight opposing parallax pan across the 3 panels) so the whole triptych breathes like a cinema exhibition.
+3. **Decoupled V3 HyperFrames Architectural Frame / Divider Accent**:
+   - Render the thin `1px` hairline dividers (which smoothly draw in right as the panels settle), subtle corner frame ticks, soft edge vignette, or minimal verbatim micro-labels as a **standalone transparent-alpha V3 HyperFrames file** (`hf-split-xx.mov`), NEVER baked into the video clips!
+4. **Unified Color & Smooth Exit**:
+   - Tightly match exposure, white balance, and color temperature across all 2-3 clips inside the same collage so they look shot together.
+   - Exit with a cohesive soft cross-dissolve (`0.5s-0.8s`) or synchronized staggered curtain/fade-out into the next full-frame shot.
+5. **Non-Destructive ChatCut Track Architecture**:
+   - Stack the 2-3 full-length native-aspect clips independently on adjacent ChatCut tracks (`V1a / V1b / V1c`) with uniform scale + clean rectangular mask/crop + smooth position/scale/opacity keyframes, topped by the decoupled V3 alpha divider overlay - so the user can swap, trim, or reframe ANY single panel inside ChatCut without losing the other panels or the V3 divider motion!
 
 ---
 

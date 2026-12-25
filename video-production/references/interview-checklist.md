@@ -57,8 +57,13 @@ Use during Phase 2 (fallback only) and Phase 3 (`/grill-me` Discovery Interview)
 ### 7. Slow-Motion, Long-Take & Shake Handling Standard
 - Confirm default **smooth slow camera movement + long-take friendly splicing** (1 smooth shot can hold 1 full sentence or span 2 matching consecutive sentences without forced mid-sentence cuts; note any exceptions like talking-head at 1.0x) + **3-tier shake salvage with 100% full-length files preserved** (soft-trim steady windows on ChatCut V1; full-clip stabilize fixable shake and verify; reject ONLY unsalvageable or still-shaky clips).
 
-### 8. Format, Script, Voiceover & Missing-Shot Policy (Ask only if unspecified)
+### 8. Format, Cross-Orientation Design, Script, Voiceover & Missing-Shot Policy (Ask only if unspecified)
 - Aspect ratio (`9:16` vs. `16:9`) & fps (`30fps` Recommended vs. `60fps`).
+- **Cross-orientation clip handling (NEVER stretch!)**: Prefer same-orientation clips; when cross-orientation clips (e.g., 16:9 in 9:16 or 9:16 in 16:9) are included, confirm preferred design:
+  1. **Silky Animated 2/3-Panel Collage (高级分屏拼贴动效：横屏三竖格 / 竖屏三横格 + 交错丝滑入场与细线边框)** (Recommended when 2-3 cohesive cross-orientation clips exist; each clip stays independently editable on ChatCut tracks)
+  2. **Uniform Scale-to-Fill Crop (等比放大裁切填满，无黑边无拉伸)** (for single high-res 4K/cleanly croppable clip)
+  3. **Blurred-Background Fit (等比居中 + 模糊背景底衬，保留完整画面)**
+  4. **Strict Same-Orientation Only (仅用同方向素材，缺片直接暂停补素材)**
 - Chat-direct drop for script, voiceover, and candidate clips (only USED clips copied to `03_footage/` after approval; workspace paths locked anti-offline).
 - Standalone audio (Recommended) vs. embedded VO; silence trimming preference.
 - Missing-shot policy: **Proactively pause and ask the user to drop missing clips into chat before finalizing `/plan`** (Recommended) vs. HyperFrames card / AI B-roll.
